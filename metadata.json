@@ -1,0 +1,6 @@
+{
+  "name": "Aunxa game banauna malai babu!!",
+  "description": "Playable vertical 3-lane endless runner web game with competitive bots, Kakra pickups, Helmet & Scooty power-ups, BGM auto-ducking, and match breakdown.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

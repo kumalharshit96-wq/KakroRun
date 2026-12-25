@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #14110f;
+    color: #fafaf9;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    overscroll-behavior: none;
+  }
+}
+
+.game-viewport {
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.font-comic {
+  font-family: "Bangers", "Barlow Condensed", Impact, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.font-display {
+  font-family: "Barlow Condensed", "Inter", sans-serif;
+}
+
+.comic-stroke {
+  text-shadow:
+    -2px -2px 0 #0f172a,
+     2px -2px 0 #0f172a,
+    -2px  2px 0 #0f172a,
+     2px  2px 0 #0f172a,
+     0px  4px 0 #0f172a,
+     0px  7px 14px rgba(0, 0, 0, 0.55);
+}
+
+.comic-stroke-sm {
+  text-shadow:
+    -1.5px -1.5px 0 #0f172a,
+     1.5px -1.5px 0 #0f172a,
+    -1.5px  1.5px 0 #0f172a,
+     1.5px  1.5px 0 #0f172a,
+     0px    2.5px 0 #0f172a;
+}
+
+@keyframes memePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.55) rotate(-6deg) translateY(18px);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.08) rotate(2deg) translateY(-4px);
+  }
+  38% {
+    transform: scale(0.98) rotate(-1.5deg) translateY(0);
+  }
+  82% {
+    opacity: 1;
+    transform: scale(1) rotate(-1deg) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.06) rotate(1deg) translateY(-10px);
+  }
+}
+
+@keyframes crackFlash {
+  0% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  12% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  65% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes koShake {
+  0%, 100% { transform: translate(0, 0); }
+  12% { transform: translate(-8px, 5px); }
+  24% { transform: translate(8px, -6px); }
+  36% { transform: translate(-7px, -4px); }
+  48% { transform: translate(6px, 6px); }
+  60% { transform: translate(-5px, 3px); }
+  75% { transform: translate(4px, -3px); }
+}
+
+@keyframes heartBreak {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.38) rotate(-12deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.animate-meme-pop {
+  animation: memePop 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-crack-flash {
+  animation: crackFlash 1.2s ease-out forwards;
+}
+
+.animate-ko-shake {
+  animation: koShake 0.42s linear;
+}
+
+.animate-heart-break {
+  animation: heartBreak 0.38s ease-out;
+}
