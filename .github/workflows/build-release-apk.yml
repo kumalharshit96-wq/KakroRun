@@ -36,20 +36,25 @@ jobs:
       - name: Install dependencies
         run: |
           npm install --legacy-peer-deps --no-audit --no-fund
-          npm install --no-save --legacy-peer-deps --no-audit --no-fund @capacitor/core @capacitor/cli @capacitor/android
+          npm install --no-save --legacy-peer-deps --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
 
       - name: Build web app
         run: npm run build
 
-      - name: Init / Sync Capacitor Android
+      - name: Create Capacitor JSON Config & Sync Android
         run: |
           WEB_DIR="dist"
           if [ ! -d "$WEB_DIR" ] && [ -d "build" ]; then
             WEB_DIR="build"
           fi
-          if [ ! -f capacitor.config.json ] && [ ! -f capacitor.config.ts ]; then
-            npx cap init "Aunxa game banauna malai babu!!" "com.aunxa.babugame" --web-dir "$WEB_DIR"
-          fi
+          rm -f capacitor.config.ts capacitor.config.mts capacitor.config.cts
+          cat <<EOF > capacitor.config.json
+          {
+            "appId": "com.aunxa.babugame",
+            "appName": "Aunxa game banauna malai babu!!",
+            "webDir": "${WEB_DIR}"
+          }
+          EOF
           if [ ! -d "android" ]; then
             npx cap add android
           fi
